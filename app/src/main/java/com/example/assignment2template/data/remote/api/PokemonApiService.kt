@@ -6,24 +6,23 @@ import retrofit2.http.Query
 
 interface PokemonApiService {
 
-    @GET("pokemon/{name}")
-    suspend fun searchPokemon(
-        @Path("name") name: String
-    ): PokemonDto
-
     @GET("pokemon")
     suspend fun getPokemonList(
         @Query("limit") limit: Int
-    ): PokemonResponse
+    ): PokemonListResponse
 
+    @GET("pokemon/{name}")
+    suspend fun getPokemonByName(
+        @Path("name") name: String
+    ): PokemonDto
     @GET("pokemon/{id}")
     suspend fun getPokemonById(
         @Path("id") id: Int
     ): PokemonDto
 }
 
-data class PokemonResponse(
-    val results: List<PokemonListItem>? = null
+data class PokemonListResponse(
+    val results: List<PokemonListItem>
 )
 
 data class PokemonListItem(

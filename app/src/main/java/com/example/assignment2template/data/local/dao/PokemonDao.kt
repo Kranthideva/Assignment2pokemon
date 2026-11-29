@@ -26,4 +26,7 @@ interface PokemonDao {
     // Check whether Pokémon is already a favorite
     @Query("SELECT EXISTS(SELECT 1 FROM pokemon_favorites WHERE id = :id)")
     suspend fun isFavorite(id: Int): Boolean
+
+    @Query("SELECT * FROM pokemon_favorites WHERE id = :id")
+    suspend fun getPokemonById(id: Int): PokemonEntity?
 }
